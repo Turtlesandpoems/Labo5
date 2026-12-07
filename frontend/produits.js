@@ -1,7 +1,4 @@
 
-const API_URL = "http://localhost:3000/api";
-
-
 function afficherZone(idZone) {
     const zones = ["zoneNouveauProduit", "zoneModificationProduit", "zoneSuppressionProduit", "zoneListeProduit"];
     for (const z of zones) {
@@ -39,7 +36,7 @@ function listerProduit() {
     const corpsTableau = champ("idCorpsTableau");
     corpsTableau.innerHTML = ""; 
 
-    fetch(URL_API + "/getProducts")
+    fetch(API_URL + "/getProducts")
         .then(response => {
             if (!response.ok) throw new Error("Erreur réseau");
             return response.json(); // Transforme la réponse en objet JSON
@@ -74,7 +71,7 @@ function enregistrer() {
 
     const nouveauProduit = { description, image, prix, details };
 
-    fetch(URL_API + "/createProduct", {
+    fetch(API_URL + "/createProduct", {
         method: "POST",
         headers: { "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify(nouveauProduit) // Objet JS -> chaîne JSON
@@ -97,7 +94,7 @@ function rechercher(lettre) {
     const id = champ("txtId" + lettre).value.trim();
     if (id === "") { alert("Entrez l'ID du produit"); return; }
 
-    fetch(URL_API + "/getProduct/" + encodeURIComponent(id))
+    fetch(API_URL + "/getProduct/" + encodeURIComponent(id))
         .then(response => {
             if (!response.ok) throw new Error("Erreur lors de la recherche");
             return response.json(); // { message, data }
@@ -135,7 +132,7 @@ function modifier() {
     };
     if (isNaN(produit.prix) || produit.prix < 0) { alert("Prix invalide"); return; }
 
-    fetch(URL_API + "/updateProduct/" + encodeURIComponent(id), {
+    fetch(API_URL + "/updateProduct/" + encodeURIComponent(id), {
         method: "PUT",
         headers: { "Content-Type": "application/json; charset=utf-8" },
         body: JSON.stringify(produit)
@@ -158,7 +155,7 @@ function supprimer() {
     if (champ("txtDescriptionS").value === "") { alert("Recherchez d'abord le produit"); return; }
     if (!confirm("Voulez-vous vraiment supprimer le produit " + id + " ?")) return;
 
-    fetch(URL_API + "/deleteProduct/" + encodeURIComponent(id), { method: "DELETE" })
+    fetch(API_URL + "/deleteProduct/" + encodeURIComponent(id), { method: "DELETE" })
         .then(response => {
             if (!response.ok) throw new Error("Impossible de supprimer le produit");
             return response.text(); // "Produit supprimé"
