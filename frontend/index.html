@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8" />
+		<style type="text/css">
+			#zoneNouveauProduit, #zoneModificationProduit, #zoneSuppressionProduit {
+				display : none;
+			}
+			#idCorpsTableau img {
+				width : 100px;
+			}
+		</style>
+		<script src="produits.js"></script>
+		<title>Gestion des produits</title>
+	</head>
+	<body onload="listerProduit();">
+		<p>
+			<input type="button" value="Nouveau Produit" onclick="creerProduit();" />
+			<input type="button" value="Modification de Produit" onclick="modifierProduit();" />
+			<input type="button" value="Suppression de Produit" onclick="supprimerProduit();" />
+			<input type="button" value="Liste Produit" onclick="listerProduit();" />
+		</p>
+
+		
+		<div id="zoneNouveauProduit">
+			<form>
+				<h1>Nouveau produit</h1>
+				<p>
+					<label>Description</label>
+					<input id="txtDescriptionN" type="text" maxlength="50" />
+				</p>
+				<p>
+					<label>Image</label>
+					<input id="txtImageN" type="text" maxlength="30" />
+				</p>
+				<p>
+					<label>Prix</label>
+					<input id="txtPrixN" type="text" />
+				</p>
+				<p>
+					<label>Details</label>
+					<input id="txtDetailN" type="text" maxlength="200" />
+				</p>
+				<p>
+					<input type="button" value="Enregistrer" onclick="enregistrer();" />
+				</p>
+			</form>
+		</div>
+
+		
+		<div id="zoneModificationProduit">
+			<form>
+				<h1>Modification de produit</h1>
+				<p>
+					<label>ID du produit</label>
+					<input id="txtIdM" type="text" />
+					<input type="button" value="Rechercher" onclick="rechercherModification();" />
+				</p>
+				<fieldset>
+					<legend>Modification souhaitée</legend>
+					<p>
+						<label>Description</label>
+						<input id="txtDescriptionM" type="text" maxlength="50" />
+					</p>
+					<p>
+						<label>Image</label>
+						<input id="txtImageM" type="text" maxlength="30" />
+					</p>
+					<p>
+						<label>Prix</label>
+						<input id="txtPrixM" type="text" />
+					</p>
+					<p>
+						<label>Details</label>
+						<input id="txtDetailM" type="text" maxlength="200" />
+					</p>
+					<p>
+						<input type="button" value="Modifier" onclick="modifier();" />
+					</p>
+				</fieldset>
+			</form>
+		</div>
+
+		
+		<div id="zoneSuppressionProduit">
+			<form>
+				<h1>Suppression de produit</h1>
+				<p>
+					<label>ID du produit</label>
+					<input id="txtIdS" type="text" />
+					<input type="button" value="Rechercher" onclick="rechercherSuppression();" />
+				</p>
+				<fieldset>
+					<legend>Produit à supprimer</legend>
+					<p>
+						<label>Description</label>
+						<input id="txtDescriptionS" type="text" disabled="disabled" />
+					</p>
+					<p>
+						<label>Image</label>
+						<input id="txtImageS" type="text" disabled="disabled" />
+					</p>
+					<p>
+						<label>Prix</label>
+						<input id="txtPrixS" type="text" disabled="disabled" />
+					</p>
+					<p>
+						<label>Details</label>
+						<input id="txtDetailS" type="text" disabled="disabled" />
+					</p>
+					<p>
+						<input type="button" value="Supprimer" onclick="supprimer();" />
+					</p>
+				</fieldset>
+			</form>
+		</div>
+
+		
+		<div id="zoneListeProduit">
+			<h1>Liste de produit</h1>
+			<table border="1" width="80%">
+				<thead>
+					<tr>
+						<th>Id</th>
+						<th>Description</th>
+						<th>Image</th>
+						<th>Prix</th>
+						<th>Details</th>
+					</tr>
+				</thead>
+				<tbody id="idCorpsTableau">
+				</tbody>
+			</table>
+		</div>
+	</body>
+</html>
